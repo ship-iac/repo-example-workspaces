@@ -1,5 +1,5 @@
 globals {
-  version = "10"
+  version = "15"
 }
 
 generate_hcl "_backend.tf" {

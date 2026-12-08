@@ -2,7 +2,7 @@
 
 resource "random_pet" "this" {
   keepers = {
-    version = "10"
+    version = "15"
   }
 }
 output "name" {
