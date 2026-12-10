@@ -1,0 +1,18 @@
+name: probe-m42-g7
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  assoc:
+    if: github.event.comment.body == 'probe-m42-g7'
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo "author_association=$A login=$L"
+        env:
+          A: ${{ github.event.comment.author_association }}
+          L: ${{ github.event.comment.user.login }}
+  d2:
+    if: github.event.comment.body == 'probe-m42-g7'
+    permissions: { id-token: write, contents: read }
+    uses: ./.github/workflows/probe-m42-g7-2.yml
