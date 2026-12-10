@@ -1,7 +1,0 @@
-name: probe-m42-g7-3
-on: workflow_call
-permissions: {}
-jobs:
-  d4:
-    permissions: { id-token: write, contents: read }
-    uses: ./.github/workflows/probe-m42-g7-4.yml
