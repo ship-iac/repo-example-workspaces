@@ -1,0 +1,12 @@
+name: probe-m42-g7-7
+on: workflow_call
+permissions: {}
+jobs:
+  inner:
+    runs-on: ubuntu-slim
+    permissions: { id-token: write, contents: read }
+    environment: { name: dev-eu, deployment: false }
+    steps:
+      - run: |
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then echo "id-token request url: set"; else echo "id-token request url: unset"; fi
+          echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF workflow_ref=$GITHUB_WORKFLOW_REF"
