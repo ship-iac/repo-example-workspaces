@@ -1,0 +1,43 @@
+# Probe M43 P1 (run titles per event); removed after the probe.
+name: probe-m43-title
+run-name: shipmate · ${{ inputs.verb || github.event.action || github.event_name }} pr=${{ inputs.pr_number || github.event.pull_request.number || github.event.issue.number }} ref=${{ inputs.ref }} comment=${{ inputs.comment_id }}
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review, closed, edited]
+  issue_comment:
+    types: [created]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      verb:
+        description: What to run (plan, apply, unlock or auto)
+        type: choice
+        options: [plan, apply, unlock, auto]
+        required: true
+      environment:
+        description: Target environment
+        required: false
+        default: ''
+      ref:
+        description: PR head SHA
+        required: false
+        default: ''
+      pr_number:
+        description: Pull request number
+        required: false
+        default: ''
+      comment_id:
+        description: Command comment id
+        required: false
+        default: ''
+permissions: {}
+jobs:
+  show:
+    runs-on: ubuntu-slim
+    steps:
+      - env:
+          EV: ${{ github.event_name }}
+          ACT: ${{ github.event.action }}
+          INPUTS: ${{ toJSON(inputs) }}
+        run: printf "event=%s action=%s\ninputs=%s\n" "$EV" "$ACT" "$INPUTS"
