@@ -4,3 +4,6 @@ terraform.tfstate.d/
 *.otplan
 fingerprint.txt
 planned-head.txt
+plan.txt
+plan.json
+cell.json
