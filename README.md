@@ -7,13 +7,13 @@ environments modeled as OpenTofu
 rather than separate stacks or folders. Null resources only, local backend,
 **zero cloud credentials**.
 
-The engine and its three workflows (`plan.yml` / `deploy.yml` / `drift.yml`)
+The engine and its workflows (plan, apply, unlock, post-merge and drift)
 are identical to the other local-backend sample repos — only the
 env-injection mechanism differs. That's the point: the same actions drive all
 three layouts.
 
 The engine's reusable workflows are referenced at `@main`: every run here
-(plan, deploy, drift, comment-driven apply and unlock) executes the engine's
+(plan, apply, unlock, post-merge and drift) executes the engine's
 current default branch, so this sample has no engine pin to bump. Expect
 `shipmate doctor` to annotate every run with one WARNING per `uses:` line
 saying the ref is a branch, and a plan comment on every pull request because
@@ -23,8 +23,8 @@ sample.
 
 ## Environment selection: `TF_WORKSPACE`
 
-The environment is chosen by the **`TF_WORKSPACE`** environment variable, set
-per GitHub Environment (`dev-eu`, `dev-us`). OpenTofu reads it, auto-selects the
+The environment is chosen by the **`TF_WORKSPACE`** environment variable, which
+the engine sets to the environment's name (`dev-eu`, `dev-us`). OpenTofu reads it, auto-selects the
 named workspace, and auto-creates it on first use — so the engine's commands
 need no `tofu workspace select` step and stay byte-identical to the other
 flavors. State lives under `terraform.tfstate.d/<workspace>/`.
