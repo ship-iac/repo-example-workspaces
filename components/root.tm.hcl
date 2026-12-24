@@ -1,5 +1,5 @@
 globals {
-  version = "m42g8c"
+  version = "m45g1"
 }
 
 generate_hcl "_backend.tf" {
